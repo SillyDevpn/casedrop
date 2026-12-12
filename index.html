@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090812">
+<link rel="manifest" href="manifest.webmanifest">
+<title>CASE DROP v1.3.4</title>
+<style>
+:root{--bg:#080811;--panel:#11111d;--panel2:#171827;--line:#292a3b;--muted:#85869b;--white:#f5f4ff;--cyan:#31d9ee;--pink:#f45bb4;--green:#57e7b0;--gold:#ffc85b;--purple:#9b70ff;--orange:#ff9a45}
+*{box-sizing:border-box}html{background:#05050a}body{margin:0;color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -15%,#252044 0,transparent 52%),radial-gradient(ellipse at 50% 100%,#321126 0,transparent 34%),var(--bg);min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input,select{font:inherit}button{border:0;color:inherit;cursor:pointer}.app{max-width:760px;min-height:100vh;margin:auto;padding:12px 14px 100px;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;margin:10px 0 18px}.balance{border:1px solid #806c3b;border-radius:28px;padding:10px 15px;color:var(--gold);font-weight:900;letter-spacing:1px;background:#171321}.balances{display:flex;gap:7px;flex-wrap:wrap}.currency{border-radius:24px;padding:8px 11px;background:#171827;border:1px solid var(--line);font-size:14px;font-weight:800}.currency b{color:var(--gold)}.currency.kg b{color:var(--green)}.top-actions{display:flex;gap:8px}.circle{width:43px;height:43px;border-radius:50%;background:#151725;border:1px solid #3c5269;color:var(--cyan);font-size:19px}
+.brand{text-align:center;font-size:25px;font-weight:1000;letter-spacing:2px;margin:10px 0 18px;text-shadow:0 0 22px #31d9ee66}.brand span{color:var(--cyan)}
+.screen{display:none}.screen.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.game{display:flex;align-items:center;text-align:left;gap:12px;padding:15px 12px;border-radius:23px;background:#080910d9;border:1px solid #303044;min-height:88px;box-shadow:inset 0 0 0 1px #ffffff08}.game:active,.case:active{transform:scale(.985)}.game-icon{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;font-size:29px;background:radial-gradient(circle,#253b4c,#10121d 72%);box-shadow:0 0 22px #31d9ee22}.game strong{display:block;font-size:17px;margin-bottom:4px}.game small{display:block;color:#9a9bad;font-size:12px;line-height:1.3}.cyan{color:var(--cyan)}.pink{color:var(--pink)}.green{color:var(--green)}.gold{color:var(--gold)}.purple{color:#c39bff}.orange{color:var(--orange)}
+.section-title{font-size:21px;font-weight:950;margin:15px 2px}.sub{color:var(--muted);font-size:13px;line-height:1.45}.card{background:linear-gradient(145deg,#151522,#0e0e17);border:1px solid var(--line);border-radius:24px;padding:16px;margin:12px 0}.btn{border-radius:17px;padding:14px 16px;font-weight:950;background:#292b40;width:100%;margin-top:10px}.btn.primary{background:linear-gradient(100deg,#7257ff,#28d8ed);color:#090b18}.btn.goldbtn{background:linear-gradient(100deg,#ffc84e,#ff8848);color:#211407}.btn.greenbtn{background:linear-gradient(100deg,#24d39a,#31d9ee);color:#071916}.btn.outline{background:#090a11;border:1px solid #44445a}.btn:disabled{opacity:.45;cursor:not-allowed}
+.nav{position:fixed;z-index:10;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(730px,calc(100% - 20px));display:grid;grid-template-columns:repeat(4,1fr);padding:6px;background:#22243f;border:1px solid #41425e;border-radius:27px;box-shadow:0 12px 45px #000b}.nav button{background:transparent;color:#9a9bb5;border-radius:21px;padding:13px 3px;font-weight:900;font-size:13px}.nav button.active{background:#343653;color:white}
+.case-strip{display:flex;gap:10px;overflow-x:auto;padding:4px 0 13px;scrollbar-width:thin}.case{min-width:126px;text-align:center;padding:12px 9px;border-radius:20px;background:#090a12;border:1px solid #333346}.case.selected{border:2px solid var(--cyan);background:#10202a}.case-art{font-size:37px;height:50px;display:grid;place-items:center}.case b{display:block;font-size:13px}.case small{color:var(--gold);font-weight:900}.meter{height:9px;border-radius:20px;background:linear-gradient(90deg,#9b9fce 0 30%,#31d9ee 30% 60%,#a65cff 60% 90%,#ffc85b 90%);margin:10px 0}.hero-art{font-size:90px;text-align:center;padding:20px}.chance{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;color:#b9bad0;font-size:11px;font-weight:800}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.qty{display:flex;gap:6px;margin:12px 0}.qty button{flex:1;background:#0a0b13;border:1px solid #343448;border-radius:13px;padding:11px 2px;font-weight:900}.qty button.active{border:2px solid var(--cyan);color:var(--cyan)}
+.profile-head{text-align:center;padding:10px}.avatar{width:100px;height:100px;border-radius:50%;display:grid;place-items:center;margin:auto;background:#20212a;border:2px solid #383946;color:var(--cyan);font-size:43px;font-weight:1000}.profile-head h2{margin:15px 0 5px}.info{background:#1b1c25;border-radius:22px;padding:16px;margin:14px 0}.info label{color:#9395ad;font-weight:900;font-size:12px;letter-spacing:1px}.info strong{display:block;color:#69aaff;font-size:18px;margin:7px 0 12px}.tabs{display:flex;gap:4px;justify-content:space-between;margin:14px 0}.tabs button{flex:1;background:transparent;color:#9899b0;border-radius:25px;padding:12px 4px;font-size:12px;font-weight:900}.tabs button.active{background:#303140;color:white}.item{display:flex;align-items:center;gap:13px;padding:13px;border-radius:18px;background:#102019;margin:8px 0}.item-art{width:64px;height:64px;border-radius:15px;background:#1a1822;display:grid;place-items:center;font-size:34px;flex-shrink:0}.item b{font-size:16px}.item small{display:block;color:#9ca59f;margin-top:4px}.empty{text-align:center;color:#888a9b;padding:35px 10px}
+.gamebox{text-align:center;padding:20px 10px}.big-number{font-size:44px;font-weight:1000;color:var(--cyan);margin:12px}.tap{width:170px;height:170px;border-radius:50%;font-size:36px;font-weight:1000;background:radial-gradient(circle at 35% 25%,#60e9ff,#5753ed 75%);box-shadow:0 0 45px #36cfff55;color:#08101b;margin:20px auto}.cells{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:18px auto;max-width:330px}.cell{aspect-ratio:1;border-radius:12px;background:#25283c;border:1px solid #43465f;font-size:23px}.cell.open{background:#123a37;border-color:var(--green)}.choices{display:flex;gap:8px}.choices .btn{flex:1}.input{width:100%;background:#080910;border:1px solid #3a3b51;border-radius:13px;padding:13px;color:white;margin-top:8px}
+.market-list{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.market-item{background:#10141a;border:1px solid #26352f;border-radius:17px;padding:12px}.market-item .emoji{font-size:32px}.market-item b{display:block;margin:5px 0}.market-item small{color:#9ba59f}.toast{position:fixed;z-index:30;bottom:100px;left:50%;transform:translateX(-50%);background:#282941;border:1px solid #51536d;border-radius:18px;padding:12px 18px;box-shadow:0 8px 30px #000a;display:none;max-width:90%;text-align:center}.admin-warning{color:#ffb36b;font-size:12px;line-height:1.4;background:#2a1b13;padding:10px;border-radius:12px}
+@media(max-width:390px){.app{padding-left:10px;padding-right:10px}.game{gap:8px;padding:12px 8px}.game-icon{width:49px;height:49px;font-size:25px}.game strong{font-size:15px}.game small{font-size:11px}.nav button{font-size:12px}}
+
+.bet-box{background:#121424;border:1px solid #353858;border-radius:18px;padding:12px;margin:10px 0 14px;text-align:left}
+.bet-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.bet-top label{font-size:12px;font-weight:900;color:#b2b5d4;letter-spacing:.5px}
+.curr-toggle{display:flex;gap:6px}
+.curr-btn{padding:6px 12px;border-radius:12px;background:#0a0b14;border:1px solid #383a54;font-size:12px;font-weight:900;color:#9da0be}
+.curr-btn.active{border-color:var(--gold);color:var(--gold);background:#201b16}
+.curr-btn.kg.active{border-color:var(--green);color:var(--green);background:#0f221d}
+.bet-input-row{display:flex;gap:8px;align-items:center}
+.bet-input{flex:1;background:#080910;border:1px solid #3c3e58;border-radius:13px;padding:11px 12px;color:white;font-weight:900;font-size:16px;margin:0}
+.bet-presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.preset-btn{flex:1;min-width:44px;padding:7px 6px;border-radius:11px;background:#0a0b13;border:1px solid #32344b;font-size:12px;font-weight:800;color:#c7c9e0}
+.bet-meta{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:12px;color:#9497b4}
+
+.wheel-wrap{width:260px;height:260px;margin:18px auto;position:relative}.wheel-disc{width:100%;height:100%;border-radius:50%;border:8px solid #5d527d;background:conic-gradient(#db455e 0 30deg,#37b987 30deg 60deg,#db455e 60deg 90deg,#37b987 90deg 120deg,#db455e 120deg 150deg,#37b987 150deg 180deg,#db455e 180deg 210deg,#37b987 210deg 240deg,#db455e 240deg 270deg,#37b987 270deg 300deg,#db455e 300deg 330deg,#37b987 330deg);box-shadow:0 0 25px #0009;display:grid;place-items:center}.wheel-disc:after{content:'CASE';width:68px;height:68px;border-radius:50%;background:#171827;border:3px solid #aaa;display:grid;place-items:center;font-weight:1000}.wheel-pointer{position:absolute;left:50%;top:-13px;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:36px solid #fff;filter:drop-shadow(0 2px 4px #000);transform-origin:50% 143px;z-index:2}.wheel-pointer.spinning{animation:pointerSpin 3.2s cubic-bezier(.12,.72,.15,1) forwards}@keyframes pointerSpin{from{transform:translateX(-50%) rotate(0)}to{transform:translateX(-50%) rotate(1440deg)}}
+.plinko-board{position:relative;height:330px;max-width:330px;margin:14px auto;background:linear-gradient(#171a2a,#10111c);border:1px solid #41445e;border-radius:18px;overflow:hidden}.peg-row{display:flex;justify-content:space-evenly;height:34px;align-items:center}.peg{width:7px;height:7px;border-radius:50%;background:#b6c8ed;box-shadow:0 0 7px #9dcfff}.plinko-ball{position:absolute;top:7px;left:50%;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 30% 25%,white,#53d9ff 60%,#3264ff);box-shadow:0 0 15px #48dfff;z-index:2;transition:top .11s linear,left .11s ease}.plinko-bins{display:flex;position:absolute;bottom:0;left:0;right:0;height:38px}.plinko-bins span{flex:1;display:grid;place-items:center;font-size:10px;font-weight:900;background:#252943;border:1px solid #42465f}.lane{height:170px;position:relative;border-radius:15px;background:repeating-linear-gradient(0deg,#171c2a 0 34px,#20263a 34px 36px);overflow:hidden;margin:12px 0}.cow-sprite{position:absolute;left:8px;bottom:6px;font-size:35px;transition:left .35s ease,bottom .35s ease}.car{position:absolute;right:-45px;font-size:28px;animation:carPass 2.2s linear infinite}@keyframes carPass{from{right:-45px}to{right:110%}}.case-reveal{min-height:110px;display:grid;place-items:center;font-size:58px;animation:revealPulse .7s ease-in-out infinite alternate}@keyframes revealPulse{to{transform:scale(1.12);filter:drop-shadow(0 0 18px #55dfff)}}.loss{color:#ff647c;font-weight:1000}.win{color:#57e7b0;font-weight:1000}.chart{height:120px;width:100%;background:#101522;border-radius:12px;margin:10px 0}
+.result-pop{display:inline-block;animation:resultPop .45s cubic-bezier(.2,1.5,.4,1)}@keyframes resultPop{0%{transform:scale(.5);opacity:.2}100%{transform:scale(1);opacity:1}}.result-shake{display:inline-block;animation:resultShake .45s ease}@keyframes resultShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}.peg-hit{background:#fff!important;box-shadow:0 0 15px #fff,0 0 22px var(--cyan)!important;transform:scale(1.7)}.plinko-ball.bounce{animation:ballBounce .18s ease-out}@keyframes ballBounce{0%{transform:scale(1)}45%{transform:scale(1.35)}100%{transform:scale(.92)}}.cow-hop{animation:cowHop .35s ease}@keyframes cowHop{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-13px) rotate(-8deg)}70%{transform:translateY(0) rotate(5deg)}}.cell-pop{animation:cellPop .25s ease}@keyframes cellPop{0%{transform:scale(.7)}70%{transform:scale(1.13)}100%{transform:scale(1)}}#rocketShip{filter:drop-shadow(0 0 12px #ff9a45);animation:rocketFlame .18s infinite alternate}@keyframes rocketFlame{from{filter:drop-shadow(0 0 5px #ff9a45)}to{filter:drop-shadow(0 0 19px #ff4d2e)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="balances"><div class="currency"><b>★ <span id="stars">2800</span></b></div><div class="currency kg"><b>◈ <span id="kg">25</span> KG</b></div></div>
+  <div class="top-actions"><button type="button" class="circle" data-action="top">🏆</button><button type="button" class="circle" data-action="sound">♫</button><button type="button" class="circle" data-action="info">И</button></div>
+</header>
+<div class="brand"><span>CASE</span> DROP</div>
+
+<section id="games" class="screen active">
+  <div class="grid">
+    <button type="button" class="game" data-game="clicker"><span class="game-icon">🎯</span><span><strong class="cyan">Кликер</strong><small>Тапай и копи Stars или KG</small></span></button>
+    <button type="button" class="game" data-game="wheel"><span class="game-icon">🎡</span><span><strong class="purple">Колесо</strong><small>Ставки на ★ или KG · до 3×</small></span></button>
+    <button type="button" class="game" data-game="rocket"><span class="game-icon">🚀</span><span><strong class="green">Ракетка</strong><small>Ставки и вывод множителя</small></span></button>
+    <button type="button" class="game" data-game="plinko"><span class="game-icon">⚪</span><span><strong class="gold">Плинко</strong><small>Ставки на ★ или KG по рядам</small></span></button>
+    <button type="button" class="game" data-game="mines"><span class="game-icon">💣</span><span><strong class="pink">Мины</strong><small>Ставка растёт за каждую клетку</small></span></button>
+    <button type="button" class="game" data-game="higher"><span class="game-icon">🔼</span><span><strong class="gold">Множитель</strong><small>Ставка: дороже или дешевле</small></span></button>
+    <button type="button" class="game" data-game="cow"><span class="game-icon">🐄</span><span><strong class="green">Коровка</strong><small>Ставка и забор в любой момент</small></span></button>
+    <button type="button" class="game" data-game="battle"><span class="game-icon">⚔️</span><span><strong class="pink">Кейс баттл</strong><small>Ты против бота</small></span></button>
+    <button type="button" class="game" data-game="crypto"><span class="game-icon">📈</span><span><strong class="gold">CryptoUp</strong><small>Виртуальный рынок KG</small></span></button>
+    <button type="button" class="game" data-nav="port"><span class="game-icon">🌀</span><span><strong class="green">Port</strong><small>Предметы за KG</small></span></button>
+    <button type="button" class="game" data-nav="market"><span class="game-icon">🛒</span><span><strong class="cyan">Маркет</strong><small>Торговля между игроками</small></span></button>
+  </div>
+</section>
+
+<section id="cases" class="screen">
+  <div class="section-title">Кейсы</div><div class="case-strip" id="caseStrip"></div>
+  <div class="card">
+    <div class="row"><b id="caseName" class="cyan">Кейс «Новичок»</b><span class="sub" id="caseCount">4 предмета</span></div>
+    <div class="meter"></div><div class="chance"><span>● Подарок 30%</span><span>● Алмаз 30%</span><span>● Рюкзак 30%</span><span>● Маска 10%</span></div>
+    <div class="hero-art" id="caseArt">🎁</div>
+    <div style="text-align:center"><b id="casePrice">50 ★</b><div class="sub">Покупка кейса за виртуальные Stars</div></div>
+    <div class="qty" id="qty"><button type="button" class="active" data-n="1">×1</button><button type="button" data-n="2">×2</button><button type="button" data-n="3">×3</button><button type="button" data-n="4">×4</button><button type="button" data-n="5">×5</button></div>
+    <button type="button" class="btn primary" id="openCaseBtn">ОТКРЫТЬ КЕЙС</button><div id="caseResult" class="sub" style="text-align:center;margin-top:10px"></div>
+  </div>
+</section>
+
+<section id="top" class="screen"><div class="section-title">Топ игроков</div><div class="card"><div class="row"><b>🏆 Рейтинг CASE DROP</b><span class="sub">Демо</span></div><div class="item"><div class="item-art">👑</div><div><b>1. VibeLord</b><small>12 500 ★</small></div></div><div class="item"><div class="item-art">💎</div><div><b>2. NeonFox</b><small>8 200 ★</small></div></div><div class="item"><div class="item-art">🧱</div><div><b>3. BrickOne</b><small>7 070 ★</small></div></div><p class="sub">Пока это демонстрационные записи. Настоящий общий рейтинг появится после подключения сервера.</p></div></section>
+
+<section id="profile" class="screen">
+  <div class="card">
+    <div class="profile-head"><div class="avatar">C</div><h2>CASE DROP Player</h2><b class="cyan">★ <span id="profileStars">2800</span> · в сети</b></div>
+    <div class="info"><label>МОБИЛЬНЫЙ</label><strong>не закреплён</strong><hr style="border-color:#343541"><label>ИМЯ ПОЛЬЗОВАТЕЛЯ</label><strong>не закреплён</strong></div>
+    <div class="tabs" id="profileTabs"><button type="button" class="active" data-tab="gifts">Подарки <span id="giftCount">0</span></button><button type="button" data-tab="unique">Уникальные</button><button type="button" data-tab="numbers">Номер</button><button type="button" data-tab="nicks">Ник</button></div>
+    <div id="profileContent" class="empty">Инвентарь пуст. Открой кейс, чтобы получить предметы.</div>
+    <button type="button" class="btn goldbtn" id="sellOrdinaryBtn">ПРОДАТЬ ОБЫЧНЫЕ</button>
+    <p class="sub" style="text-align:center">Нажми на подарок, чтобы посмотреть его свойства. Закреплённые номера и ники не продаются.</p>
+    <button type="button" class="btn outline" id="adminLoginBtn">⚙ МЕНЮ РАЗРАБОТЧИКА</button>
+  </div>
+</section>
+
+<section id="port" class="screen"><div class="section-title">Port · маркетплейс KG</div><p class="sub">Покупай предметы за KG. Сейчас каталог работает в демонстрационном режиме.</p><div class="market-list" id="portList"></div></section>
+<section id="market" class="screen"><div class="section-title">Маркет игроков</div><div class="card"><b>Выставить предмет</b><select class="input" id="sellItem"></select><input class="input" id="sellPrice" type="number" min="1" placeholder="Цена в KG"><button type="button" class="btn primary" id="createListingBtn">ВЫСТАВИТЬ</button></div><div id="marketList"></div></section>
+
+<section id="gameScreen" class="screen">
+ <div class="row"><button type="button" class="btn outline" style="width:auto;margin:0" id="backFromGameBtn">‹ Назад</button><b id="gameTitle">Игра</b><span></span></div>
+ <div class="card gamebox" id="gameBody"></div>
+</section>
+<section id="admin" class="screen"><div class="section-title green">Меню разработчика</div><div class="card"><div class="admin-warning">ТЕСТОВЫЙ РЕЖИМ: проверка пароля в браузере не является защитой. В публичной версии реальные административные права должны проверяться сервером.</div><div class="section-title">Инструменты</div><button type="button" class="btn goldbtn" onclick="addStars(100000)">+100 000 ★</button><button type="button" class="btn goldbtn" onclick="addStars(1000000)">+1 000 000 ★</button><button type="button" class="btn greenbtn" onclick="addKG(100)">+100 KG</button><button type="button" class="btn outline" onclick="brickGift()">ВЫДАТЬ NFT «КИРПИЧ» №1</button><button type="button" class="btn outline" onclick="toggleLucky()">Lucky: <span id="luckyState">выключен</span></button><div class="section-title">CryptoUp тест</div><div class="grid"><button type="button" class="btn outline" onclick="changeRate(.5)">÷2</button><button type="button" class="btn outline" onclick="changeRate(2)">×2</button><button type="button" class="btn outline" onclick="changeRate(.1)">÷10</button><button type="button" class="btn outline" onclick="changeRate(10)">×10</button><button type="button" class="btn outline" onclick="resetRate()">Сброс</button></div></div></section>
+
+<div class="toast" id="toast"></div>
+</div>
+<nav class="nav" id="bottomNav"><button type="button" class="active" data-screen="games">Игры</button><button type="button" data-screen="cases">Кейсы</button><button type="button" data-screen="top">Топ</button><button type="button" data-screen="profile">Профиль</button></nav>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+
+  function safeGet(key, fallback){
+    try {
+      const v = localStorage.getItem(key);
+      return v === null ? fallback : v;
+    } catch(e) {
+      return fallback;
+    }
+  }
+  function safeSet(key, val){
+    try { localStorage.setItem(key, val); } catch(e) {}
+  }
+
+  let stars = Number(safeGet('cd_stars', 2800));
+  if (isNaN(stars)) stars = 2800;
+  let kg = Number(safeGet('cd_kg', 25));
+  if (isNaN(kg)) kg = 25;
+  let inventory = [];
+  try {
+    inventory = JSON.parse(safeGet('cd_inv', '[]'));
+    if (!Array.isArray(inventory)) inventory = [];
+  } catch(e) { inventory = []; }
+  let rate = Number(safeGet('cd_rate', 118.6));
+  if (isNaN(rate) || rate <= 0) rate = 118.6;
+
+  let clickPower = 1;
+  let auto = false;
+  let lucky = false;
+  let sound = true;
+  let qty = 1;
+  let selectedCase = 0;
+  let profileTab = 'gifts';
+  let rocketTimer = null;
+  let rocketValue = 1;
+  let rocketRunning = false;
+  let currentGameType = null;
+
+  let betCurrency = safeGet('cd_bet_curr', 'stars') === 'kg' ? 'kg' : 'stars';
+  let betAmount = Number(safeGet('cd_bet_amt', 50));
+  if (isNaN(betAmount) || betAmount <= 0) betAmount = 50;
+
+  const cases = [
+    ['Новичок', 50, '🎁', 4],
+    ['Ювелирный', 900, '💎', 8],
+    ['Олигарх', 2500, '👑', 10],
+    ['Платиновый', 8000, '🧰', 12],
+    ['Мифический', 40000, '🌌', 16]
+  ];
+
+  const catalog = [
+    ['Сильная рука','💪',83.68],['Ion Gem','💎',56.72],['Ядовитое зелье','🧪',47.52],['Часы','⌚',41.84],
+    ['Кольцо','💍',40.23],['Kissed Frog','🐸',36.27],['Персик','🍑',183.53],['Гладиаторский шлем','🪖',125.52],
+    ['Очки Дурова','🕶️',100.41],['Сумка','👜',98.12],['Astral Shard','💠',94.32],['Браслет','📿',92.61],
+    ['Soup Dog Hand','✌️',92.05],['Кирпич','🧱',70],['Lowrider','🚙',60],['Статуэтка','🏆',49.99],
+    ['Sharp Tongue','👄',40],['Vintage Cigar','🚬',30],['Electro Skull','💀',24],['Туфли','👠',18],
+    ['Лампа джина','🪔',23.36],['Plush Pepe','🐸',5000],['Heart Locket','💝',1111.11],['Кубок','🏆',1000],
+    ['Redo','🧸',670],['Scared Cat','🐈‍⬛',250],['Кепка Дурова','🧢',230],['Кольцо золотое','💍',31.2]
+  ];
+
+  function save(){
+    safeSet('cd_stars', String(stars));
+    safeSet('cd_kg', String(kg));
+    safeSet('cd_inv', JSON.stringify(inventory));
+    safeSet('cd_rate', String(rate));
+    safeSet('cd_bet_curr', betCurrency);
+    safeSet('cd_bet_amt', String(betAmount));
+    renderBalances();
+    refreshBetUI();
+  }
+
+  function renderBalances(){
+    if ($('stars')) $('stars').textContent = Math.floor(stars).toLocaleString('ru-RU');
+    if ($('kg')) $('kg').textContent = kg.toFixed(2);
+    if ($('profileStars')) $('profileStars').textContent = Math.floor(stars).toLocaleString('ru-RU');
+    if ($('giftCount')) $('giftCount').textContent = inventory.length;
+  }
+
+  function showToast(t){
+    const x = $('toast');
+    if (!x) return;
+    x.textContent = t;
+    x.style.display = 'block';
+    clearTimeout(window.toastTimer);
+    window.toastTimer = setTimeout(() => { x.style.display = 'none'; }, 2300);
+  }
+
+  function showScreen(id){
+    const target = $(id);
+    if (!target) return;
+    document.querySelectorAll('.screen').forEach(x => x.classList.remove('active'));
+    target.classList.add('active');
+    document.querySelectorAll('#bottomNav button').forEach(x => {
+      x.classList.toggle('active', x.dataset.screen === id);
+    });
+    if (id === 'cases') renderCases();
+    if (id === 'profile') renderProfile();
+    if (id === 'port') renderPort();
+    if (id === 'market') renderMarket();
+  }
+
+  function backFromGame(){
+    if (rocketRunning) {
+      clearInterval(rocketTimer);
+      rocketRunning = false;
+    }
+    showScreen('games');
+  }
+
+  function toggleSound(){
+    sound = !sound;
+    showToast(sound ? 'Звук включён' : 'Звук выключен');
+  }
+
+  window.addStars = function(n){
+    stars += n;
+    save();
+    showToast('Начислено ' + n.toLocaleString('ru-RU') + ' Stars');
+  };
+  window.addKG = function(n){
+    kg += n;
+    save();
+    showToast('Начислено ' + n.toFixed(2) + ' KG');
+  };
+
+  function fmtCurr(val, curr = betCurrency){
+    if (curr === 'kg') return Number(val).toFixed(2) + ' KG';
+    return Math.round(Number(val)).toLocaleString('ru-RU') + ' ★';
+  }
+  function getBal(curr = betCurrency){
+    return curr === 'kg' ? kg : stars;
+  }
+  function adjustBal(delta, curr = betCurrency){
+    if (curr === 'kg') kg = Math.max(0, Number((kg + delta).toFixed(4)));
+    else stars = Math.max(0, Math.round(stars + delta));
+    save();
+  }
+
+  function betPanelHTML(hintText = 'Выбери валюту и сумму ставки'){
+    const presets = betCurrency === 'kg' ? [1, 5, 10, 25] : [50, 100, 500, 1000];
+    return `
+    <div class="bet-box" id="betBox">
+      <div class="bet-top">
+        <label>СТАВКА НА ВИРТУАЛЬНУЮ ВАЛЮТУ</label>
+        <div class="curr-toggle">
+          <button type="button" class="curr-btn ${betCurrency === 'stars' ? 'active' : ''}" onclick="setBetCurrency('stars')">★ Stars</button>
+          <button type="button" class="curr-btn kg ${betCurrency === 'kg' ? 'active' : ''}" onclick="setBetCurrency('kg')">◈ KG</button>
+        </div>
+      </div>
+      <div class="bet-input-row">
+        <input type="number" class="bet-input" id="betInput" min="0.01" step="${betCurrency === 'kg' ? '0.5' : '1'}" value="${betAmount}" oninput="onBetInput()">
+        <button type="button" class="preset-btn" onclick="multBet(0.5)">1/2</button>
+        <button type="button" class="preset-btn" onclick="multBet(2)">x2</button>
+      </div>
+      <div class="bet-presets">
+        ${presets.map(v => `<button type="button" class="preset-btn" onclick="setBetAmount(${v})">${v}</button>`).join('')}
+        <button type="button" class="preset-btn" onclick="setMaxBet()">MAX</button>
+      </div>
+      <div class="bet-meta">
+        <span id="betHint">${hintText}</span>
+        <span>Баланс: <b id="betAvail">${fmtCurr(getBal())}</b></span>
+      </div>
+    </div>`;
+  }
+
+  window.setBetCurrency = function(curr){
+    betCurrency = curr;
+    if (curr === 'kg' && betAmount > 50) betAmount = 5;
+    if (curr === 'stars' && betAmount <= 5) betAmount = 50;
+    save();
+    if (currentGameType) openGame(currentGameType);
+  };
+  window.onBetInput = function(){
+    const inp = $('betInput');
+    if (!inp) return;
+    const v = parseFloat(inp.value);
+    betAmount = (!isNaN(v) && v > 0) ? v : 0;
+    safeSet('cd_bet_amt', String(betAmount));
+    refreshBetUI();
+  };
+  window.setBetAmount = function(v){
+    betAmount = v;
+    if ($('betInput')) $('betInput').value = v;
+    save();
+  };
+  window.multBet = function(m){
+    const cur = parseFloat($('betInput')?.value || betAmount) || 0;
+    betAmount = Math.max(betCurrency === 'kg' ? 0.1 : 1, Number((cur * m).toFixed(2)));
+    if ($('betInput')) $('betInput').value = betAmount;
+    save();
+  };
+  window.setMaxBet = function(){
+    const avail = getBal();
+    betAmount = betCurrency === 'kg' ? Number(avail.toFixed(2)) : Math.floor(avail);
+    if ($('betInput')) $('betInput').value = betAmount;
+    save();
+  };
+  function refreshBetUI(){
+    const availEl = $('betAvail');
+    if (availEl) availEl.textContent = fmtCurr(getBal());
+  }
+  function lockBetControls(locked){
+    const box = $('betBox');
+    if (!box) return;
+    box.querySelectorAll('input,button').forEach(el => { el.disabled = locked; });
+  }
+  function takeBet(customAmt = null){
+    const amt = customAmt !== null ? customAmt : parseFloat($('betInput')?.value || betAmount);
+    if (isNaN(amt) || amt <= 0) {
+      showToast('Введи корректную сумму ставки');
+      return null;
+    }
+    if (betCurrency === 'stars' && !Number.isInteger(amt)) {
+      const intAmt = Math.floor(amt);
+      if (intAmt <= 0) { showToast('Минимальная ставка 1 ★'); return null; }
+      if (stars < intAmt) { showToast('Недостаточно Stars'); return null; }
+      betAmount = intAmt;
+      if ($('betInput')) $('betInput').value = intAmt;
+      adjustBal(-intAmt, 'stars');
+      return { amount: intAmt, curr: 'stars' };
+    }
+    if (getBal() < amt) {
+      showToast('Недостаточно средств на балансе');
+      return null;
+    }
+    betAmount = amt;
+    adjustBal(-amt, betCurrency);
+    return { amount: amt, curr: betCurrency };
+  }
+
+  function renderCases(){
+    $('caseStrip').innerHTML = cases.map((c, i) => `<button type="button" class="case ${i === selectedCase ? 'selected' : ''}" onclick="selectCase(${i})"><div class="case-art">${c[2]}</div><b>${c[0]}</b><small>${c[1].toLocaleString('ru-RU')} ★</small></button>`).join('');
+    const c = cases[selectedCase];
+    $('caseName').textContent = 'Кейс «' + c[0] + '»';
+    $('casePrice').textContent = (c[1] * qty).toLocaleString('ru-RU') + ' ★';
+    $('caseArt').textContent = c[2];
+    $('caseCount').textContent = c[3] + ' предмета';
+    $('caseResult').textContent = '';
+  }
+  window.selectCase = function(i){
+    selectedCase = i;
+    renderCases();
+  };
+
+  function openCase(){
+    const cost = cases[selectedCase][1] * qty;
+    if (stars < cost) { showToast('Недостаточно Stars'); return; }
+    stars -= cost;
+    save();
+    const box = $('caseArt');
+    box.classList.add('case-reveal');
+    box.textContent = '🎁';
+    $('caseResult').textContent = 'Открываем кейс…';
+    setTimeout(() => {
+      const won = [];
+      for (let i = 0; i < qty; i++) {
+        const p = catalog[Math.floor(Math.random() * catalog.length)];
+        const it = { name: p[0], emoji: p[1], kg: p[2], unique: false, id: Date.now() + i };
+        inventory.push(it);
+        won.push(p[1] + ' ' + p[0]);
+      }
+      box.classList.remove('case-reveal');
+      box.textContent = '✨';
+      $('caseResult').innerHTML = '<b class="win">Выпало:</b> ' + won.join(' · ');
+      save();
+      renderProfile();
+      showToast('Кейсы открыты — предметы в инвентаре');
+    }, 1300);
+  }
+
+  function renderProfile(){
+    const arr = profileTab === 'unique' ? inventory.filter(x => x.unique) : profileTab === 'gifts' ? inventory : [];
+    if (profileTab === 'numbers' || profileTab === 'nicks') {
+      $('profileContent').innerHTML = '<div class="card"><b>' + (profileTab === 'numbers' ? 'Номер +888 XXX' : 'Короткий юзернейм') + '</b><p class="sub">В этой демо-версии раздел подготовлен. Закрепление и покупки подключаются к серверной версии.</p></div>';
+      return;
+    }
+    $('profileContent').innerHTML = arr.length ? arr.map((x, i) => `<div class="item"><div class="item-art">${x.emoji}</div><div style="flex:1"><b>${x.name}</b><small>${x.kg.toFixed(2)} KG · ≈ ${Math.round(x.kg * rate).toLocaleString('ru-RU')} ★ ${x.unique ? '· UNIQUE' : ''}</small></div><button type="button" class="circle" onclick="itemInfo(${i})">⋯</button></div>`).join('') : '<div class="empty">Инвентарь пуст. Открой кейс, чтобы получить призы.</div>';
+  }
+  window.itemInfo = function(i){
+    const x = inventory[i];
+    if (!x) return;
+    showToast(x.name + ' · ' + x.kg + ' KG');
+  };
+
+  function sellOrdinary(){
+    if (!inventory.length) { showToast('Инвентарь пуст'); return; }
+    const total = inventory.filter(x => !x.unique).reduce((a, x) => a + x.kg, 0);
+    if (!total) { showToast('Нет обычных предметов'); return; }
+    kg += total;
+    inventory = inventory.filter(x => x.unique);
+    save();
+    renderProfile();
+    showToast('Продано за ' + total.toFixed(2) + ' KG');
+  }
+
+  function renderPort(){
+    $('portList').innerHTML = catalog.slice(0, 16).map((p, i) => `<div class="market-item"><div class="emoji">${p[1]}</div><b>${p[0]}</b><small>${p[2].toFixed(2)} KG</small><button type="button" class="btn outline" onclick="buyPort(${i})">Купить</button></div>`).join('');
+  }
+  window.buyPort = function(i){
+    const p = catalog[i];
+    if (kg < p[2]) { showToast('Недостаточно KG'); return; }
+    kg -= p[2];
+    inventory.push({ name: p[0], emoji: p[1], kg: p[2], unique: false, id: Date.now() });
+    save();
+    showToast('Предмет куплен');
+  };
+
+  function renderMarket(){
+    $('sellItem').innerHTML = inventory.map((x, i) => `<option value="${i}">${x.name} · ${x.kg} KG</option>`).join('');
+    let list = [];
+    try { list = JSON.parse(safeGet('cd_listings', '[]')); } catch(e) { list = []; }
+    $('marketList').innerHTML = list.map((x, i) => `<div class="item"><div class="item-art">${x.emoji}</div><div><b>${x.name}</b><small>${x.price} KG · продавец: ${x.seller}</small></div><button type="button" class="btn outline" style="width:auto" onclick="buyListing(${i})">Купить</button></div>`).join('') || '<div class="empty">Пока нет объявлений</div>';
+  }
+  function createListing(){
+    const i = +$('sellItem').value;
+    const p = +$('sellPrice').value;
+    if (!inventory[i] || p <= 0) { showToast('Выбери предмет и укажи цену'); return; }
+    let list = [];
+    try { list = JSON.parse(safeGet('cd_listings', '[]')); } catch(e) { list = []; }
+    const x = inventory.splice(i, 1)[0];
+    list.push({ ...x, price: p, seller: 'Ты' });
+    safeSet('cd_listings', JSON.stringify(list));
+    save();
+    renderMarket();
+    showToast('Объявление создано');
+  }
+  window.buyListing = function(i){
+    let list = [];
+    try { list = JSON.parse(safeGet('cd_listings', '[]')); } catch(e) { list = []; }
+    const x = list[i];
+    if (!x) return;
+    if (x.seller === 'Ты') { showToast('Нельзя купить собственное объявление'); return; }
+    if (kg < x.price) { showToast('Недостаточно KG'); return; }
+    kg -= x.price;
+    inventory.push({ name: x.name, emoji: x.emoji, kg: x.kg, unique: false, id: Date.now() });
+    list.splice(i, 1);
+    safeSet('cd_listings', JSON.stringify(list));
+    save();
+    renderMarket();
+    showToast('Покупка выполнена (локальное демо)');
+  };
+
+  function openGame(type){
+    if (rocketRunning) {
+      clearInterval(rocketTimer);
+      rocketRunning = false;
+    }
+    currentGameType = type;
+    showScreen('gameScreen');
+    const titles = {
+      clicker: 'Кликер',
+      wheel: 'Колесо',
+      rocket: 'Ракетка',
+      plinko: 'Плинко',
+      mines: 'Мины',
+      higher: 'Множитель',
+      cow: 'Коровка',
+      battle: 'Кейс баттл',
+      crypto: 'CryptoUp'
+    };
+    $('gameTitle').textContent = titles[type] || 'Игра';
+    let body = '';
+
+    if (type === 'clicker') {
+      body = `<div class="sub">Тренировочный кликер. Улучшения дорожают с каждым уровнем.</div><div class="big-number" id="clickScore">+${clickPower}</div><button type="button" class="tap" onclick="clickEarn()">TAP</button><div class="choices"><button type="button" class="btn outline" onclick="setClickCurr('stars')">Stars</button><button type="button" class="btn outline" onclick="setClickCurr('kg')">KG</button></div><button type="button" class="btn primary" id="upgradeBtn" onclick="upgradeClick()">Улучшить силу</button><button type="button" class="btn outline" onclick="buyAuto()">Автокликер · 500 ★</button><p class="sub" id="autoInfo">${auto ? 'Автокликер активен: +1 ★ каждые 2 секунды' : 'Автокликер не куплен'}</p>`;
+    }
+    if (type === 'wheel') {
+      body = `${betPanelHTML('Секторы: 0×, 1×, 1.5×, 2×, 3×')}<p class="sub">Сделай ставку на ★ или KG и запусти вращение стрелки.</p><div class="wheel-wrap"><div class="wheel-pointer" id="wheelPointer"></div><div class="wheel-disc"></div></div><button type="button" class="btn primary" id="spinBtn" onclick="spinWheel()">ПОСТАВИТЬ И КРУТИТЬ</button><div id="wheelResult" class="big-number"></div>`;
+    }
+    if (type === 'rocket') {
+      body = `${betPanelHTML('Успей нажать «Забрать» до взрыва ракеты!')}<div class="big-number" id="rocketVal">1.00×</div><div id="rocketShip" style="font-size:70px;transition:transform .2s">🚀</div><p class="sub">Запусти раунд со ставкой и забери выигрыш до краша.</p><button type="button" class="btn primary" id="rocketStart" onclick="startRocket()">СТАРТ (СТАВКА)</button><button type="button" class="btn greenbtn" id="rocketStop" onclick="cashRocket()" disabled>ЗАБРАТЬ МНОЖИТЕЛЬ</button><div id="rocketMsg" class="sub"></div>`;
+    }
+    if (type === 'plinko') {
+      body = `${betPanelHTML('Выплата зависит от ячейки приземления шарика')}<p class="sub">Выбери сложность, сделай ставку и брось шар.</p><select class="input" id="plinkoDifficulty" onchange="buildPlinko()"><option value="easy">Лёгкая · 8 рядов</option><option value="normal" selected>Средняя · 10 рядов</option><option value="hard">Сложная · 12 рядов</option></select><div class="plinko-board" id="plinkoBoard"></div><button type="button" class="btn primary" id="plinkoBtn" onclick="dropPlinko()">ПОСТАВИТЬ И БРОСИТЬ</button><div id="plinkoResult" class="big-number"></div>`;
+    }
+    if (type === 'mines') {
+      body = `${betPanelHTML('Каждая безопасная клетка повышает множитель')}<p class="sub">Выбери число мин и сделай ставку. Забрать выигрыш можно в любой момент.</p><select class="input" id="mineCount" onchange="if(!window._mineActive)newMines()"><option value="3">3 мины</option><option value="5" selected>5 мин</option><option value="8">8 мин</option><option value="12">12 мин</option><option value="18">18 мин</option></select><div class="cells" id="mineGrid"></div><div id="mineScore" class="sub">Нажми на любую клетку, чтобы сделать ставку и открыть её</div><button type="button" class="btn greenbtn" id="cashMinesBtn" onclick="cashMines()" disabled>ЗАБРАТЬ ВЫИГРЫШ</button><button type="button" class="btn outline" id="newMinesBtn" onclick="newMines()">НОВАЯ СТАВКА / ДОСКА</button>`;
+    }
+    if (type === 'higher') {
+      body = `${betPanelHTML('Угадай следующий курс/цену и получи 1.85×')}<div class="big-number" id="priceCard">💎 100 KG</div><p class="sub">Сделай ставку и выбери: следующий предмет дороже или дешевле?</p><div class="choices"><button type="button" class="btn primary" onclick="guessPrice('up')">ДОРОЖЕ (1.85×)</button><button type="button" class="btn outline" onclick="guessPrice('down')">ДЕШЕВЛЕ (1.85×)</button></div><div id="higherResult" class="sub"></div>`;
+    }
+    if (type === 'cow') {
+      body = `${betPanelHTML('Каждый шаг повышает множитель · 10/10 = 3.0×')}<p class="sub">Сделай ставку и проведи коровку через 10 полос. Можно забрать выигрыш на любом шаге!</p><div class="lane" id="cowLane"><div class="car" style="top:25px">🚗</div><div class="car" style="top:85px;animation-delay:-1s">🚙</div><div class="cow-sprite" id="cow">🐄</div></div><div class="big-number" id="cowStep">0 / 10 · 1.00×</div><div class="choices"><button type="button" class="btn primary" id="cowStepBtn" onclick="cowMove()">ШАГ ВПЕРЁД</button><button type="button" class="btn greenbtn" id="cowCashBtn" onclick="cashCow()" disabled>ЗАБРАТЬ</button></div><button type="button" class="btn outline" onclick="resetCow()">НОВАЯ СТАВКА</button><div id="cowResult" class="sub"></div>`;
+    }
+    if (type === 'battle') {
+      body = `<p class="sub">Выбери кейс для дуэли с ботом. Цена кейса списывается как покупка; награда гарантирована победителю.</p><select class="input" id="battleCase">${cases.map((c, i) => `<option value="${i}">${c[0]} — ${c[1]} ★</option>`).join('')}</select><div class="case-reveal" id="battleArt">⚔️</div><button type="button" class="btn primary" id="battleBtn" onclick="battle()">ОТКРЫТЬ КЕЙС-БАТТЛ</button><div id="battleResult" class="sub"></div>`;
+    }
+    if (type === 'crypto') {
+      body = `<div class="big-number" id="rateVal">1 KG = ${rate.toFixed(2)} ★</div><p class="sub">Виртуальный обмен KG. Укажи любое целое количество от 1 до 1 000 000.</p><div id="rateTrend" class="sub">Курс обновляется</div><input class="input" id="kgAmount" type="number" min="1" max="1000000" step="1" value="1" placeholder="Количество KG" oninput="updateRateUI()"><div class="choices"><button type="button" class="btn primary" onclick="tradeKG('buy')">КУПИТЬ KG</button><button type="button" class="btn outline" onclick="tradeKG('sell')">ПРОДАТЬ KG</button></div><p class="sub">Баланс: <b id="cryptoBal">${kg.toFixed(2)} KG</b> · Стоимость: <b id="cryptoCost">${rate.toFixed(2)} ★</b></p>`;
+    }
+
+    $('gameBody').innerHTML = body;
+    refreshBetUI();
+    if (type === 'mines') newMines();
+    if (type === 'higher') newHigher();
+    if (type === 'cow') resetCow();
+    if (type === 'plinko') buildPlinko();
+    if (type === 'crypto') updateRateUI();
+  }
+
+  let clickCurrency = 'stars';
+  let autoTimer = null;
+  window.setClickCurr = function(c){
+    clickCurrency = c;
+    showToast(c === 'kg' ? 'Награда: KG' : 'Награда: Stars');
+  };
+  window.clickEarn = function(){
+    if (clickCurrency === 'kg') kg += clickPower * 0.01;
+    else stars += clickPower;
+    save();
+    if ($('clickScore')) $('clickScore').textContent = '+' + clickPower;
+  };
+  window.upgradeClick = function(){
+    const cost = Math.floor(100 * Math.pow(1.65, clickPower - 1));
+    if (clickPower >= 20) { showToast('Достигнут максимальный уровень'); return; }
+    if (stars < cost) { showToast('Нужно ' + cost + ' Stars'); return; }
+    stars -= cost;
+    clickPower++;
+    save();
+    if ($('clickScore')) $('clickScore').textContent = 'Сила: ' + clickPower;
+    const b = $('upgradeBtn');
+    if (b) b.textContent = 'Улучшить силу · ' + Math.floor(100 * Math.pow(1.65, clickPower - 1)) + ' ★';
+    showToast('Уровень ' + clickPower);
+  };
+  window.buyAuto = function(){
+    if (auto) { showToast('Автокликер уже куплен'); return; }
+    if (stars < 500) { showToast('Нужно 500 Stars'); return; }
+    stars -= 500;
+    auto = true;
+    save();
+    if ($('autoInfo')) $('autoInfo').textContent = 'Автокликер активен: +1 ★ каждые 2 секунды';
+    autoTimer = setInterval(() => { stars += 1; save(); }, 2000);
+    showToast('Автокликер куплен');
+  };
+
+  const wheelOutcomes = [
+    { mult: 0, label: '0×' },
+    { mult: 1.5, label: '1.5×' },
+    { mult: 1, label: '1×' },
+    { mult: 2, label: '2×' },
+    { mult: 0, label: '0×' },
+    { mult: 3, label: '3×' }
+  ];
+  window.spinWheel = function(){
+    const ptr = $('wheelPointer');
+    const btn = $('spinBtn');
+    if (!ptr || ptr.classList.contains('spinning')) return;
+    const bet = takeBet();
+    if (!bet) return;
+    lockBetControls(true);
+    btn.disabled = true;
+    ptr.classList.remove('spinning');
+    void ptr.offsetWidth;
+    ptr.classList.add('spinning');
+    $('wheelResult').textContent = 'Стрелка вращается…';
+    setTimeout(() => {
+      ptr.classList.remove('spinning');
+      let pick;
+      if (lucky) {
+        pick = wheelOutcomes[Math.random() < 0.7 ? 5 : 3];
+      } else {
+        const r = Math.random();
+        if (r < 0.34) pick = wheelOutcomes[0];
+        else if (r < 0.58) pick = wheelOutcomes[2];
+        else if (r < 0.78) pick = wheelOutcomes[1];
+        else if (r < 0.92) pick = wheelOutcomes[3];
+        else pick = wheelOutcomes[5];
+      }
+      const payout = Number((bet.amount * pick.mult).toFixed(2));
+      if (payout > 0) {
+        adjustBal(payout, bet.curr);
+        $('wheelResult').innerHTML = `<span class="win result-pop">${pick.label} · +${fmtCurr(payout, bet.curr)}</span>`;
+      } else {
+        $('wheelResult').innerHTML = `<span class="loss result-shake">0× · Проигрыш ${fmtCurr(bet.amount, bet.curr)}</span>`;
+      }
+      btn.disabled = false;
+      lockBetControls(false);
+    }, 3250);
+  };
+
+  let rocketBet = null;
+  window.startRocket = function(){
+    if (rocketRunning) return;
+    const bet = takeBet();
+    if (!bet) return;
+    rocketBet = bet;
+    rocketRunning = true;
+    rocketValue = 1.0;
+    const crashAt = lucky ? (4 + Math.random() * 8) : (1.15 + Math.pow(Math.random(), 1.7) * 5.5);
+    lockBetControls(true);
+    $('rocketStart').disabled = true;
+    $('rocketStop').disabled = false;
+    $('rocketVal').textContent = '1.00×';
+    $('rocketMsg').textContent = 'Полёт идёт… успей забрать!';
+    rocketTimer = setInterval(() => {
+      rocketValue = Number((rocketValue * 1.06).toFixed(2));
+      $('rocketVal').textContent = rocketValue.toFixed(2) + '×';
+      $('rocketShip').style.transform = 'translateY(' + (-Math.min((rocketValue - 1) * 18, 70)) + 'px)';
+      if (rocketValue >= crashAt) {
+        finishRocket(false);
+      }
+    }, 260);
+  };
+  function finishRocket(cashed){
+    if (!rocketRunning) return;
+    clearInterval(rocketTimer);
+    rocketRunning = false;
+    $('rocketStart').disabled = false;
+    $('rocketStop').disabled = true;
+    lockBetControls(false);
+    const bet = rocketBet;
+    rocketBet = null;
+    if (cashed && bet) {
+      const payout = Number((bet.amount * rocketValue).toFixed(2));
+      adjustBal(payout, bet.curr);
+      $('rocketMsg').innerHTML = `<span class="win result-pop">Вывел на ${rocketValue.toFixed(2)}× · +${fmtCurr(payout, bet.curr)}</span>`;
+    } else if (bet) {
+      $('rocketShip').style.transform = 'translateY(0)';
+      $('rocketMsg').innerHTML = `<span class="loss result-shake">Ракетка взорвалась на ${rocketValue.toFixed(2)}× · потеряно ${fmtCurr(bet.amount, bet.curr)}</span>`;
+    }
+  }
+  window.cashRocket = function(){
+    if (!rocketRunning) { showToast('Сначала запусти раунд'); return; }
+    finishRocket(true);
+  };
+
+  window.buildPlinko = function(){
+    const diff = $('plinkoDifficulty')?.value || 'normal';
+    const rows = diff === 'easy' ? 8 : diff === 'hard' ? 12 : 10;
+    const board = $('plinkoBoard');
+    if (!board) return;
+    let html = '';
+    for (let r = 0; r < rows; r++) {
+      html += '<div class="peg-row">' + Array.from({ length: r + 3 }, () => '<i class="peg"></i>').join('') + '</div>';
+    }
+    html += '<div class="plinko-ball" id="plinkoBall"></div><div class="plinko-bins">' + Array.from({ length: rows + 1 }, (_, i) => '<span>' + (['0.5', '1', '2', '3', '2', '1', '0.5'][i % 7]) + '×</span>').join('') + '</div>';
+    board.innerHTML = html;
+  };
+  window.dropPlinko = function(){
+    const btn = $('plinkoBtn');
+    if (!btn || btn.disabled) return;
+    const bet = takeBet();
+    if (!bet) return;
+    lockBetControls(true);
+    btn.disabled = true;
+    buildPlinko();
+    const ball = $('plinkoBall');
+    const diff = $('plinkoDifficulty').value;
+    const rows = diff === 'easy' ? 8 : diff === 'hard' ? 12 : 10;
+    let step = 0;
+    let left = 50;
+    const timer = setInterval(() => {
+      let dir = Math.random() < 0.5 ? -1 : 1;
+      if (lucky && Math.random() < 0.65) dir = left < 50 ? 1 : -1;
+      left = Math.max(8, Math.min(92, left + dir * (diff === 'hard' ? 9 : 6)));
+      step++;
+      ball.style.top = (step * 24) + 'px';
+      ball.style.left = left + '%';
+      ball.classList.remove('bounce');
+      void ball.offsetWidth;
+      ball.classList.add('bounce');
+      const pegRows = $('plinkoBoard').querySelectorAll('.peg-row');
+      const row = pegRows[Math.min(step - 1, pegRows.length - 1)];
+      if (row) {
+        const pegs = row.querySelectorAll('.peg');
+        const peg = pegs[Math.min(pegs.length - 1, Math.max(0, Math.round(left / 100 * (pegs.length - 1))))];
+        if (peg) {
+          peg.classList.add('peg-hit');
+          setTimeout(() => peg.classList.remove('peg-hit'), 180);
+        }
+      }
+      if (step >= rows) {
+        clearInterval(timer);
+        const bin = Math.max(0, Math.min(rows, Math.round(left / 100 * rows)));
+        const mult = [0.5, 1, 2, 3, 2, 1, 0.5][bin % 7];
+        const payout = Number((bet.amount * mult).toFixed(2));
+        adjustBal(payout, bet.curr);
+        const cls = mult >= 1 ? 'win' : 'loss';
+        $('plinkoResult').innerHTML = `<span class="${cls} result-pop">Ячейка ${bin + 1} · ${mult}× · ${fmtCurr(payout, bet.curr)}</span>`;
+        btn.disabled = false;
+        lockBetControls(false);
+      }
+    }, 180);
+  };
+
+  let minesSafe = 0;
+  let mineOver = false;
+  window._mineActive = false;
+  let mineBet = null;
+  function calcMinesMult(safe, bombs){
+    if (safe <= 0) return 1;
+    return Number((1 + safe * (0.22 + bombs * 0.045)).toFixed(2));
+  }
+  window.newMines = function(){
+    minesSafe = 0;
+    mineOver = false;
+    window._mineActive = false;
+    mineBet = null;
+    lockBetControls(false);
+    if ($('cashMinesBtn')) $('cashMinesBtn').disabled = true;
+    if ($('mineScore')) $('mineScore').textContent = 'Нажми на любую клетку, чтобы сделать ставку и открыть её';
+    if ($('mineGrid')) $('mineGrid').innerHTML = Array.from({ length: 25 }, (_, i) => `<button type="button" class="cell" onclick="revealMine(${i},this)">?</button>`).join('');
+    window.mineBombs = new Set();
+    const count = +$('mineCount')?.value || 5;
+    while (window.mineBombs.size < count) window.mineBombs.add(Math.floor(Math.random() * 25));
+  };
+  window.revealMine = function(i, b){
+    if (mineOver || b.classList.contains('open')) return;
+    if (!window._mineActive) {
+      const bet = takeBet();
+      if (!bet) return;
+      mineBet = bet;
+      window._mineActive = true;
+      lockBetControls(true);
+      if ($('mineCount')) $('mineCount').disabled = true;
+      if (lucky && window.mineBombs.has(i)) {
+        window.mineBombs.delete(i);
+        for (let k = 0; k < 25; k++) {
+          if (k !== i && !window.mineBombs.has(k) && !document.querySelectorAll('.cell')[k].classList.contains('open')) {
+            window.mineBombs.add(k);
+            break;
+          }
+        }
+      }
+    }
+    if (window.mineBombs.has(i)) {
+      mineOver = true;
+      window._mineActive = false;
+      const lost = mineBet ? fmtCurr(mineBet.amount, mineBet.curr) : '';
+      mineBet = null;
+      b.textContent = '💥';
+      b.classList.add('loss');
+      if ($('cashMinesBtn')) $('cashMinesBtn').disabled = true;
+      if ($('mineCount')) $('mineCount').disabled = false;
+      lockBetControls(false);
+      $('mineScore').innerHTML = `<span class="loss result-shake">Мина! Потеряно ${lost}. Нажми «Новая ставка / доска».</span>`;
+      document.querySelectorAll('.cell').forEach((x, j) => {
+        x.disabled = true;
+        if (window.mineBombs.has(j)) x.textContent = '💣';
+      });
+      return;
+    }
+    b.textContent = '💎';
+    b.classList.add('open', 'cell-pop');
+    minesSafe++;
+    const mult = calcMinesMult(minesSafe, window.mineBombs.size);
+    const potential = mineBet ? fmtCurr(mineBet.amount * mult, mineBet.curr) : '';
+    if ($('cashMinesBtn')) $('cashMinesBtn').disabled = false;
+    $('mineScore').innerHTML = `Множитель: <b class="green">${mult.toFixed(2)}×</b> · К выплате: <b>${potential}</b> (${minesSafe}/${25 - window.mineBombs.size})`;
+    if (minesSafe === 25 - window.mineBombs.size) {
+      cashMines();
+    }
+  };
+  window.cashMines = function(){
+    if (!window._mineActive || !mineBet || minesSafe <= 0) return;
+    const mult = calcMinesMult(minesSafe, window.mineBombs.size);
+    const payout = Number((mineBet.amount * mult).toFixed(2));
+    adjustBal(payout, mineBet.curr);
+    window._mineActive = false;
+    mineOver = true;
+    const curr = mineBet.curr;
+    mineBet = null;
+    if ($('cashMinesBtn')) $('cashMinesBtn').disabled = true;
+    if ($('mineCount')) $('mineCount').disabled = false;
+    lockBetControls(false);
+    document.querySelectorAll('.cell').forEach(x => { x.disabled = true; });
+    $('mineScore').innerHTML = `<span class="win result-pop">Забрал ${mult.toFixed(2)}× · +${fmtCurr(payout, curr)}!</span>`;
+  };
+
+  let currentPrice = 100;
+  function newHigher(){
+    currentPrice = 50 + Math.floor(Math.random() * 200);
+    if ($('priceCard')) $('priceCard').textContent = '💎 ' + currentPrice + ' KG';
+    if ($('higherResult')) $('higherResult').textContent = '';
+  }
+  window.guessPrice = function(dir){
+    const bet = takeBet();
+    if (!bet) return;
+    let next = 50 + Math.floor(Math.random() * 200);
+    if (next === currentPrice) next = (currentPrice < 220) ? currentPrice + 15 : currentPrice - 15;
+    if (lucky) {
+      if (dir === 'up' && next <= currentPrice) next = Math.min(250, currentPrice + 25);
+      if (dir === 'down' && next >= currentPrice) next = Math.max(50, currentPrice - 25);
+    }
+    const ok = dir === 'up' ? next > currentPrice : next < currentPrice;
+    if (ok) {
+      const payout = Number((bet.amount * 1.85).toFixed(2));
+      adjustBal(payout, bet.curr);
+      $('higherResult').innerHTML = `Следующий: <b>${next} KG</b> · <span class="win result-pop">Верно! +${fmtCurr(payout, bet.curr)}</span>`;
+    } else {
+      $('higherResult').innerHTML = `Следующий: <b>${next} KG</b> · <span class="loss result-shake">Мимо · -${fmtCurr(bet.amount, bet.curr)}</span>`;
+    }
+    currentPrice = next;
+    $('priceCard').textContent = '💎 ' + currentPrice + ' KG';
+  };
+
+  let cowStep = 0;
+  let cowActive = false;
+  let cowBet = null;
+  function calcCowMult(step){
+    return Number((1 + step * 0.2).toFixed(2));
+  }
+  window.resetCow = function(){
+    cowStep = 0;
+    cowActive = false;
+    cowBet = null;
+    lockBetControls(false);
+    const c = $('cow');
+    if (c) { c.style.left = '8px'; c.style.bottom = '6px'; }
+    if ($('cowStep')) $('cowStep').textContent = '0 / 10 · 1.00×';
+    if ($('cowCashBtn')) $('cowCashBtn').disabled = true;
+    if ($('cowStepBtn')) $('cowStepBtn').disabled = false;
+    if ($('cowResult')) $('cowResult').textContent = '';
+  };
+  window.cowMove = function(){
+    if (cowStep >= 10) return;
+    if (!cowActive) {
+      const bet = takeBet();
+      if (!bet) return;
+      cowBet = bet;
+      cowActive = true;
+      lockBetControls(true);
+    }
+    const hitChance = lucky ? 0.05 : 0.22;
+    if (Math.random() < hitChance) {
+      const lost = cowBet ? fmtCurr(cowBet.amount, cowBet.curr) : '';
+      cowActive = false;
+      cowBet = null;
+      if ($('cowStepBtn')) $('cowStepBtn').disabled = true;
+      if ($('cowCashBtn')) $('cowCashBtn').disabled = true;
+      lockBetControls(false);
+      $('cowResult').innerHTML = `<span class="loss result-shake">Машина задела коровку на шаге ${cowStep + 1}! Потеряно ${lost}.</span>`;
+      return;
+    }
+    cowStep++;
+    const mult = calcCowMult(cowStep);
+    const c = $('cow');
+    c.style.left = Math.min(85, cowStep * 8) + '%';
+    c.style.bottom = (6 + cowStep * 11) + 'px';
+    c.classList.remove('cow-hop');
+    void c.offsetWidth;
+    c.classList.add('cow-hop');
+    const pot = cowBet ? fmtCurr(cowBet.amount * mult, cowBet.curr) : '';
+    $('cowStep').textContent = `${cowStep} / 10 · ${mult.toFixed(2)}×`;
+    if ($('cowCashBtn')) $('cowCashBtn').disabled = false;
+    $('cowResult').innerHTML = `Текущий выигрыш: <b class="green">${pot}</b>`;
+    if (cowStep >= 10) {
+      cashCow();
+    }
+  };
+  window.cashCow = function(){
+    if (!cowActive || !cowBet || cowStep <= 0) return;
+    const mult = calcCowMult(cowStep);
+    const payout = Number((cowBet.amount * mult).toFixed(2));
+    adjustBal(payout, cowBet.curr);
+    cowActive = false;
+    const curr = cowBet.curr;
+    cowBet = null;
+    if ($('cowStepBtn')) $('cowStepBtn').disabled = true;
+    if ($('cowCashBtn')) $('cowCashBtn').disabled = true;
+    lockBetControls(false);
+    $('cowResult').innerHTML = `<span class="win result-pop">Забрал ${mult.toFixed(2)}× · +${fmtCurr(payout, curr)}!</span>`;
+    showToast('Выигрыш зачислен на баланс');
+  };
+
+  let battleBusy = false;
+  window.battle = function(){
+    if (battleBusy) return;
+    const ci = +$('battleCase').value;
+    const c = cases[ci];
+    if (stars < c[1]) { showToast('Недостаточно Stars для выбранного кейса'); return; }
+    stars -= c[1];
+    save();
+    battleBusy = true;
+    $('battleBtn').disabled = true;
+    $('battleArt').textContent = '🎁';
+    $('battleResult').textContent = 'Открываем два кейса…';
+    setTimeout(() => {
+      const you = catalog[Math.floor(Math.random() * catalog.length)];
+      const bot = catalog[Math.floor(Math.random() * catalog.length)];
+      const winner = you[2] > bot[2] ? 'Ты победил!' : you[2] < bot[2] ? 'Бот победил!' : 'Ничья';
+      const prize = you[2] >= bot[2] ? you : bot;
+      inventory.push({ name: prize[0], emoji: prize[1], kg: prize[2], unique: false, id: Date.now() });
+      save();
+      $('battleArt').textContent = '✨';
+      $('battleResult').innerHTML = 'Ты: ' + you[1] + ' ' + you[0] + ' (' + you[2] + ' KG)<br>Бот: ' + bot[1] + ' ' + bot[0] + ' (' + bot[2] + ' KG)<br><b class="win">' + winner + '</b><br>Предмет добавлен в инвентарь.';
+      $('battleBtn').disabled = false;
+      battleBusy = false;
+    }, 1400);
+  };
+
+  window.updateRateUI = function(){
+    const v = $('rateVal');
+    if (v) v.textContent = '1 KG = ' + rate.toFixed(2) + ' ★';
+    const b = $('cryptoBal');
+    if (b) b.textContent = kg.toFixed(2) + ' KG';
+    const q = $('kgAmount');
+    const c = $('cryptoCost');
+    if (q && c) c.textContent = (rate * Math.max(1, Math.floor(+q.value || 1))).toFixed(2) + ' ★';
+  };
+  window.tradeKG = function(dir){
+    const amount = Math.floor(+$('kgAmount')?.value || 1);
+    if (amount < 1 || amount > 1000000) { showToast('Количество должно быть от 1 до 1 000 000 KG'); return; }
+    const total = rate * amount;
+    if (dir === 'buy') {
+      if (stars < total) { showToast('Недостаточно Stars: нужно ' + total.toFixed(2)); return; }
+      stars -= total;
+      kg += amount;
+    } else {
+      if (kg < amount) { showToast('Недостаточно KG'); return; }
+      kg -= amount;
+      stars += total;
+    }
+    save();
+    updateRateUI();
+    showToast((dir === 'buy' ? 'Куплено ' : 'Продано ') + amount.toLocaleString('ru-RU') + ' KG');
+  };
+
+  setInterval(() => {
+    const old = rate;
+    rate = Math.max(1, rate * (Math.random() < 0.5 ? 0.99 + Math.random() * 0.01 : 1 + Math.random() * 0.01));
+    safeSet('cd_rate', String(rate));
+    const trend = rate >= old ? '▲' : '▼';
+    const el = $('rateTrend');
+    if (el) el.textContent = trend + ' ' + rate.toFixed(2) + ' ★';
+    updateRateUI();
+  }, 2000);
+
+  function adminLogin(){
+    const a = prompt('Пароль разработчика');
+    if (a !== '1988') { showToast('Неверный пароль'); return; }
+    const b = prompt('Второй пароль');
+    if (b !== '7070') { showToast('Неверный второй пароль'); return; }
+    showScreen('admin');
+  }
+  window.brickGift = function(){
+    if (inventory.some(x => x.name === 'Кирпич №1' && x.unique)) { showToast('Кирпич №1 уже выдан'); return; }
+    inventory.push({ name: 'Кирпич №1', emoji: '🧱', kg: 70, unique: true, serial: 1, id: Date.now() });
+    save();
+    showToast('Выдан секретный NFT «Кирпич» №1');
+  };
+  window.toggleLucky = function(){
+    lucky = !lucky;
+    if ($('luckyState')) $('luckyState').textContent = lucky ? 'включён' : 'выключен';
+    showToast('Lucky ' + (lucky ? 'включён' : 'выключен'));
+  };
+  window.changeRate = function(n){
+    rate = Math.max(1, rate * n);
+    save();
+    updateRateUI();
+    showToast('Тестовый курс обновлён');
+  };
+  window.resetRate = function(){
+    rate = 118.6;
+    save();
+    updateRateUI();
+    showToast('Курс сброшен');
+  };
+
+  function bindUI(){
+    document.querySelectorAll('#bottomNav button').forEach(b => {
+      b.addEventListener('click', () => showScreen(b.dataset.screen));
+    });
+    document.querySelectorAll('#games .game').forEach(b => {
+      b.addEventListener('click', () => {
+        if (b.dataset.game) openGame(b.dataset.game);
+        else if (b.dataset.nav) showScreen(b.dataset.nav);
+      });
+    });
+    document.querySelectorAll('.top-actions button').forEach(b => {
+      b.addEventListener('click', () => {
+        const act = b.dataset.action;
+        if (act === 'top') showScreen('top');
+        else if (act === 'sound') toggleSound();
+        else if (act === 'info') showToast('CASE DROP v1.3.4 · Ставки на ★ и KG');
+      });
+    });
+    $('qty').querySelectorAll('button').forEach(b => {
+      b.addEventListener('click', () => {
+        qty = +b.dataset.n;
+        $('qty').querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+        $('casePrice').textContent = (cases[selectedCase][1] * qty).toLocaleString('ru-RU') + ' ★';
+      });
+    });
+    $('openCaseBtn').addEventListener('click', openCase);
+    $('profileTabs').querySelectorAll('button').forEach(b => {
+      b.addEventListener('click', () => {
+        profileTab = b.dataset.tab;
+        $('profileTabs').querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+        renderProfile();
+      });
+    });
+    $('sellOrdinaryBtn').addEventListener('click', sellOrdinary);
+    $('adminLoginBtn').addEventListener('click', adminLogin);
+    $('createListingBtn').addEventListener('click', createListing);
+    $('backFromGameBtn').addEventListener('click', backFromGame);
+  }
+
+  bindUI();
+  renderBalances();
+  renderCases();
+  renderPort();
+  renderProfile();
+})();
+</script>
+</body>
+</html>
